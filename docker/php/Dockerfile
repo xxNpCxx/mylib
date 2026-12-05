@@ -1,0 +1,17 @@
+FROM php:8.4-fpm-alpine
+
+ARG HOST_UID=1000
+ARG HOST_GID=1000
+
+RUN apk add --no-cache git unzip icu-dev libzip-dev postgresql-dev \
+    && apk add --no-cache --virtual .build-deps $PHPIZE_DEPS \
+    && docker-php-ext-install -j"$(nproc)" intl zip pdo_pgsql opcache \
+    && apk del .build-deps
+
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+
+RUN addgroup -g ${HOST_GID} app \
+    && adduser -D -u ${HOST_UID} -G app app
+
+USER app
+WORKDIR /var/www/html

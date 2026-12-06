@@ -1,7 +1,7 @@
 export HOST_UID := $(shell id -u)
 export HOST_GID := $(shell id -g)
 
-.PHONY: up down build sh composer console logs
+.PHONY: env start
 
 up:
 	docker compose up -d
@@ -28,6 +28,9 @@ install:
 	docker compose run --rm php composer install
 
 start : build install up
+
+env:
+	@test -f .env || cp .env.example .env
 
 %:
 	@:

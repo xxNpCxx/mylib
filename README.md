@@ -21,20 +21,7 @@
 ## Quick start
 
 ```bash
-git clone https://github.com/xxNpCxx/mylib.git
-cd mylib
-
-# Linux only
-export HOST_UID=$(id -u) HOST_GID=$(id -g)
-
-docker compose build
-docker compose run --rm php composer install
-docker compose up -d
-```
-# Проверить что все работает.
-
-```bash
-docker compose ps
+make build && make up
 ```
 
 ## Roadmap на будущее

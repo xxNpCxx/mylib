@@ -10,8 +10,8 @@ RUN apk add --no-cache git unzip icu-dev libzip-dev postgresql-dev \
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
-RUN addgroup -g ${HOST_GID} app \
-    && adduser -D -u ${HOST_UID} -G app app
+RUN if ! getent group ${HOST_GID} >/dev/null; then addgroup -g ${HOST_GID} app; fi \
+    && adduser -D -u ${HOST_UID} -G "$(getent group ${HOST_GID} | cut -d: -f1)" app
 
 USER app
 WORKDIR /var/www/html

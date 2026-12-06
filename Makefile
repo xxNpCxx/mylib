@@ -24,5 +24,10 @@ console:
 logs:
 	docker compose logs -f
 
+install:
+	docker compose run --rm php composer install
+
+start : build install up
+
 %:
 	@:

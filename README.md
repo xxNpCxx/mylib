@@ -21,7 +21,7 @@
 ## Quick start
 
 ```bash
-make build && make up
+make start
 ```
 
 ## Roadmap на будущее

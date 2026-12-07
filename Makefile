@@ -1,7 +1,7 @@
 export HOST_UID := $(shell id -u)
 export HOST_GID := $(shell id -g)
 
-.PHONY: up down build sh composer console logs env install start test
+.PHONY: up down build sh composer console logs env install start test stan
 
 up:
 	docker compose up -d
@@ -34,3 +34,6 @@ start: build install up
 
 test:
 	docker compose run --rm php bin/phpunit
+
+stan:
+	docker compose run --rm php vendor/bin/phpstan analyse --memory-limit=1G

@@ -37,3 +37,9 @@ test:
 
 stan:
 	docker compose run --rm php vendor/bin/phpstan analyse --memory-limit=1G
+
+cs:
+	docker compose run --rm php tools/php-cs-fixer/vendor/bin/php-cs-fixer fix --dry-run --diff
+
+cs-fix:
+	docker compose run --rm php tools/php-cs-fixer/vendor/bin/php-cs-fixer fix

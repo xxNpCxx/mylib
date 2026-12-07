@@ -1,7 +1,7 @@
 export HOST_UID := $(shell id -u)
 export HOST_GID := $(shell id -g)
 
-.PHONY: up down build sh composer console logs env install start
+.PHONY: up down build sh composer console logs env install start test
 
 up:
 	docker compose up -d
@@ -31,3 +31,6 @@ install: env
 	docker compose run --rm php composer install
 
 start: build install up
+
+test:
+	docker compose run --rm php bin/phpunit

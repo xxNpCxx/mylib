@@ -1,7 +1,7 @@
 export HOST_UID := $(shell id -u)
 export HOST_GID := $(shell id -g)
 
-.PHONY: up down build sh composer console logs env install start test stan
+.PHONY: up down build sh composer console logs env install start test stan cs cs-fix check
 
 up:
 	docker compose up -d
@@ -43,3 +43,5 @@ cs:
 
 cs-fix:
 	docker compose run --rm php tools/php-cs-fixer/vendor/bin/php-cs-fixer fix
+
+check: cs stan test

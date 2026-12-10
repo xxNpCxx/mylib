@@ -33,7 +33,7 @@ enum ChallengeStatus: string
 
     public function canTransitionTo(self $next): bool
     {
-        return in_array($next, $this->allowedTransitions(), true);
+        return \in_array($next, $this->allowedTransitions(), true);
     }
 
     public function isFinal(): bool

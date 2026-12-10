@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Challenge\Domain;
 
 use App\Shared\Domain\Points;
+use InvalidArgumentException;
 
 final readonly class PayoutPolicy
 {
@@ -14,7 +15,7 @@ final readonly class PayoutPolicy
     ) {
         foreach ([$rakePercent, $depositPercent] as $percent) {
             if ($percent < 0 || $percent > 100) {
-                throw new \InvalidArgumentException('Percent must be between 0 and 100.');
+                throw new InvalidArgumentException('Percent must be between 0 and 100.');
             }
         }
     }

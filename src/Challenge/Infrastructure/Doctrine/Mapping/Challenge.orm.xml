@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping
+                  https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <entity name="App\Challenge\Domain\Challenge" table="challenges">
+        <id name="id" type="challenge_id" column="id"/>
+
+        <field name="creatorId" type="user_id" column="creator_id"/>
+        <field name="conditions" type="text"/>
+        <field name="reward" type="points"/>
+        <field name="expiresAt" type="datetime_immutable" column="expires_at"/>
+        <field name="executionMinutes" type="integer" column="execution_minutes"/>
+        <field name="targetStreamerId" type="user_id" column="target_streamer_id" nullable="true"/>
+
+        <field name="status" enum-type="App\Challenge\Domain\ChallengeStatus" length="32"/>
+        <field name="streamerId" type="user_id" column="streamer_id" nullable="true"/>
+        <field name="streamUrl" type="string" column="stream_url" length="500" nullable="true"/>
+        <field name="executionDeadline" type="datetime_immutable" column="execution_deadline" nullable="true"/>
+        <field name="reviewDeadline" type="datetime_immutable" column="review_deadline" nullable="true"/>
+        <field name="disputeDeadline" type="datetime_immutable" column="dispute_deadline" nullable="true"/>
+
+        <indexes>
+            <index columns="status"/>
+            <index columns="streamer_id"/>
+        </indexes>
+    </entity>
+</doctrine-mapping>

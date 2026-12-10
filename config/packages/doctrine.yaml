@@ -18,11 +18,12 @@ doctrine:
             Doctrine\DBAL\Platforms\PostgreSQLPlatform: identity
         auto_mapping: true
         mappings:
-            App:
-                type: attribute
+            Challenge:
+                type: xml
                 is_bundle: false
-                dir: '%kernel.project_dir%/src/Entity'
-                prefix: 'App\Entity'
+                dir: '%kernel.project_dir%/src/Challenge/Infrastructure/Doctrine/Mapping'
+                prefix: 'App\Challenge\Domain'
+
 
 when@test:
     doctrine:

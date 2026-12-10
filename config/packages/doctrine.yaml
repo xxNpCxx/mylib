@@ -7,6 +7,10 @@ doctrine:
         #server_version: '16'
 
         profiling_collect_backtrace: '%kernel.debug%'
+        types:
+                user_id: App\Shared\Infrastructure\Doctrine\Type\UserIdType
+                points: App\Shared\Infrastructure\Doctrine\Type\PointsType
+                challenge_id: App\Challenge\Infrastructure\Doctrine\Type\ChallengeIdType
     orm:
         validate_xml_mapping: true
         naming_strategy: doctrine.orm.naming_strategy.underscore

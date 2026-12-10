@@ -251,6 +251,18 @@ final class Challenge
         return $this->streamerId;
     }
 
+    /** Возвращает текст условий испытания. */
+    public function conditions(): string
+    {
+        return $this->conditions;
+    }
+
+    /** Возвращает ссылку на стрим или null, если исполнитель ещё не сдал работу. */
+    public function streamUrl(): ?string
+    {
+        return $this->streamUrl;
+    }
+
     /** Возвращает создателя */
     public function creatorId(): UserId
     {

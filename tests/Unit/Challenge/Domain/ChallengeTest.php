@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace App\Tests\Unit\Challenge\Domain;
 
 use App\Challenge\Domain\Challenge;
+use App\Challenge\Domain\ChallengeId;
 use App\Challenge\Domain\ChallengeStatus;
 use App\Challenge\Domain\Exception\ActionNotAllowedException;
 use App\Challenge\Domain\Exception\DeadlineViolationException;
 use App\Challenge\Domain\Exception\InvalidTransitionException;
-use App\Shared\Domain\ChallengeId;
 use App\Shared\Domain\Points;
 use App\Shared\Domain\UserId;
 use DateTimeImmutable;

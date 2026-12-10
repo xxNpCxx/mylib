@@ -7,7 +7,6 @@ namespace App\Challenge\Domain;
 use App\Challenge\Domain\Exception\ActionNotAllowedException;
 use App\Challenge\Domain\Exception\DeadlineViolationException;
 use App\Challenge\Domain\Exception\InvalidTransitionException;
-use App\Shared\Domain\ChallengeId;
 use App\Shared\Domain\Points;
 use App\Shared\Domain\UserId;
 use DateInterval;

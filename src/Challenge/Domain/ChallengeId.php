@@ -5,8 +5,9 @@ declare(strict_types=1);
 namespace App\Challenge\Domain;
 
 use InvalidArgumentException;
+use Stringable;
 
-final readonly class ChallengeId implements \Stringable
+final readonly class ChallengeId implements Stringable
 {
     public function __construct(public string $value)
     {

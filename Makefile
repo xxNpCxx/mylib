@@ -37,7 +37,8 @@ start: build install up
 
 test:
 	$(PHP) vendor/bin/phpunit
-
+test: db-test
+	$(PHP) vendor/bin/phpunit
 stan:
 	$(PHP) bin/console cache:warmup
 	$(PHP) vendor/bin/phpstan analyse --memory-limit=1G
@@ -47,5 +48,12 @@ cs:
 
 cs-fix:
 	$(PHP) tools/php-cs-fixer/vendor/bin/php-cs-fixer fix
+
+migrate:
+	$(PHP) bin/console doctrine:migrations:migrate --no-interaction
+
+db-test:
+	$(PHP) bin/console doctrine:database:create --env=test --if-not-exists
+	$(PHP) bin/console doctrine:migrations:migrate --env=test --no-interaction
 
 check: cs stan test

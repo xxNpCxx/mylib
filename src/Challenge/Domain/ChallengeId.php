@@ -6,7 +6,7 @@ namespace App\Challenge\Domain;
 
 use InvalidArgumentException;
 
-final readonly class ChallengeId
+final readonly class ChallengeId implements \Stringable
 {
     public function __construct(public string $value)
     {
@@ -19,5 +19,11 @@ final readonly class ChallengeId
     public function equals(self $other): bool
     {
         return $this->value === $other->value;
+    }
+
+    /** Возвращает строковое представление (нужно Doctrine для identity map). */
+    public function __toString(): string
+    {
+        return $this->value;
     }
 }
